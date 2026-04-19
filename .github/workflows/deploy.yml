@@ -1,0 +1,21 @@
+name: Deploy Application
+on:
+  push:
+    branches:
+      - feature/*
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+      - name: Deploy Application
+        run: |
+          echo "Deploying application..."
+          # Add your deployment commands here
+          echo "Deployment complete."
+
